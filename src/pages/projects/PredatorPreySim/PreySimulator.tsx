@@ -38,7 +38,8 @@ const PreySimulator: React.FC = () => {
     if (!canvas) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (arcadeRef.current) {
-      arcadeRef.current.run(ctx);
+      arcadeRef.current.step();
+      arcadeRef.current.draw(ctx);
       if (
         arcadeRef.current.pacs.length < 1 ||
         arcadeRef.current.ghosts.length < 1

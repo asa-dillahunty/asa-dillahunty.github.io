@@ -138,16 +138,18 @@ export class Arcade {
     this.pacs.push(pac);
   }
 
-  run(ctx: CanvasRenderingContext2D) {
+  step() {
     this.rebuildGrid();
 
     this.pacs.forEach((pac) => pac.takeStep());
     this.ghosts.forEach((ghost) => ghost.takeStep());
 
+    this.handleBirthsAndDeaths();
+  }
+
+  draw(ctx: CanvasRenderingContext2D) {
     this.pacs.forEach((pac) => pac.draw(ctx));
     this.ghosts.forEach((ghost) => ghost.draw(ctx));
-
-    this.handleBirthsAndDeaths();
   }
 
   handleBirthsAndDeaths() {
