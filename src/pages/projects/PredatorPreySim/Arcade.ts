@@ -1,7 +1,13 @@
 import { Ghost } from "./Ghost";
 import { Pacman } from "./Pacman";
+import { createSimulationConfig } from "./SimulationConfig";
+import type {
+  SimulationConfig,
+  SimulationConfigOverrides,
+} from "./SimulationConfig";
 
 export class Arcade {
+  readonly config: SimulationConfig;
   grid: Map<string, (Pacman | Ghost)[]>;
   cellSize: number;
   ghosts: Ghost[];
@@ -11,9 +17,28 @@ export class Arcade {
   width: number;
   height: number;
 
-  constructor(canvasWidth: number, canvasHeight: number, spriteSize: number) {
+  constructor(
+    canvasWidth: number,
+    canvasHeight: number,
+    spriteSize: number,
+    config: SimulationConfigOverrides = {},
+  ) {
+    this.config = createSimulationConfig(config);
     this.grid = new Map();
-    this.cellSize = Math.ceil(spriteSize * 4);
+    const { pacman, ghost } = this.config;
+    // A 3x3 cell query must cover the largest configured interaction radius.
+    this.cellSize = Math.max(
+      1,
+      Math.ceil(
+        Math.max(
+          spriteSize * pacman.eatingRadiusMultiplier,
+          spriteSize * pacman.huntingRadiusMultiplier,
+          spriteSize + pacman.separationPadding,
+          spriteSize * ghost.fleeingRadiusMultiplier,
+          spriteSize * ghost.separationRadiusMultiplier,
+        ),
+      ),
+    );
     this.ghosts = [];
     this.pacs = [];
     this.toKill = [];

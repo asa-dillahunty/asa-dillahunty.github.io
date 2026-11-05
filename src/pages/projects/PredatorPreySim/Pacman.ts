@@ -20,12 +20,12 @@ export class Pacman {
     this.arcade = arcade;
     this.x = x;
     this.y = y;
-    this.food = 100;
+    this.food = arcade.config.pacman.startingEnergy;
     this.mate = 0;
     this.step = Math.floor(Math.random() * 4);
     this.size = size;
     this.open = true;
-    this.speed = Math.floor(size / 5);
+    this.speed = Math.floor(size * arcade.config.pacman.speedMultiplier);
     this.direction = Math.random() * 360;
 
     // Animation properties
@@ -75,12 +75,8 @@ export class Pacman {
   }
 
   takeStep() {
-    // if (this.arcade.pacs.length < 8) {
-    //   this.food--;
-    // } else {
-    //   this.food -= 4;
-    // }
-    this.food--;
+    const config = this.arcade.config.pacman;
+    this.food -= config.energyCostPerStep;
     this.step++;
 
     if (this.food < 0) {
@@ -88,28 +84,31 @@ export class Pacman {
       return;
     }
 
-    let nearestGhost = this.arcade.nearestGhost(this);
+    const nearestGhost = this.arcade.nearestGhost(this);
     if (nearestGhost) {
-      let distance = this.distance(nearestGhost.x, nearestGhost.y);
-      if (distance < this.size && !this.arcade.toKill.includes(nearestGhost)) {
-        this.food += 40;
+      const distance = this.distance(nearestGhost.x, nearestGhost.y);
+      if (
+        distance < this.size * config.eatingRadiusMultiplier &&
+        !this.arcade.toKill.includes(nearestGhost)
+      ) {
+        this.food += config.energyPerMeal;
         this.arcade.toKill.push(nearestGhost);
-      } else if (distance < this.size * 3) {
+      } else if (distance < this.size * config.huntingRadiusMultiplier) {
         this.direction = this.towards(nearestGhost.x, nearestGhost.y);
       }
     }
 
-    let nearestPac = this.arcade.nearestPac(this);
+    const nearestPac = this.arcade.nearestPac(this);
     if (nearestPac && nearestPac !== this) {
-      let distance = this.distance(nearestPac.x, nearestPac.y);
-      if (distance < this.size + 5) {
+      const distance = this.distance(nearestPac.x, nearestPac.y);
+      if (distance < this.size + config.separationPadding) {
         this.direction = this.towards(nearestPac.x, nearestPac.y) - 180;
       }
     }
 
-    if (this.food > 1500) {
-      this.food -= 1100;
-      let newPacman = new Pacman(this.arcade, this.x, this.y, this.size);
+    if (this.food > config.reproductionEnergyThreshold) {
+      this.food -= config.reproductionEnergyCost;
+      const newPacman = new Pacman(this.arcade, this.x, this.y, this.size);
       newPacman.x += Math.cos((this.direction * Math.PI) / 180) * this.size;
       newPacman.y += Math.sin((this.direction * Math.PI) / 180) * this.size;
       this.arcade.toBirth.push(newPacman);

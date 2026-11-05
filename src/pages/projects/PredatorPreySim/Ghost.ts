@@ -18,9 +18,11 @@ export class Ghost {
     this.arcade = arcade;
     this.x = x;
     this.y = y;
-    this.mate = Math.floor(Math.random() * 35);
+    this.mate = Math.floor(
+      Math.random() * arcade.config.ghost.initialReproductionProgressRange,
+    );
     this.size = size;
-    this.speed = size / 8;
+    this.speed = size * arcade.config.ghost.speedMultiplier;
     this.count = 0;
     this.inked = false;
     this.direction = Math.random() * 360;
@@ -107,14 +109,15 @@ export class Ghost {
   }
 
   takeStep() {
+    const config = this.arcade.config.ghost;
     if (this.inked) {
-      this.mate += 2;
+      this.mate += config.inkedReproductionRate;
       this.count--;
     } else {
       this.mate++;
     }
 
-    if (this.mate > 80) {
+    if (this.mate > config.reproductionThreshold) {
       const ghosty = new Ghost(this.arcade, this.x, this.y, this.size);
       ghosty.x += Math.cos((this.direction * Math.PI) / 180) * this.size;
       ghosty.y += Math.sin((this.direction * Math.PI) / 180) * this.size;
@@ -122,21 +125,25 @@ export class Ghost {
       this.mate = 0;
     }
 
-    let nearestPac = this.arcade.nearestPac(this);
+    const nearestPac = this.arcade.nearestPac(this);
     if (nearestPac) {
-      let distance = this.distance(nearestPac.x, nearestPac.y);
-      if (distance < this.size * 4) {
+      const distance = this.distance(nearestPac.x, nearestPac.y);
+      if (distance < this.size * config.fleeingRadiusMultiplier) {
         this.direction = this.towards(nearestPac.x, nearestPac.y) + 180;
       }
     }
 
-    let nearestGhost = this.arcade.nearestGhost(this);
+    const nearestGhost = this.arcade.nearestGhost(this);
     if (nearestGhost && nearestGhost !== this) {
-      let distance = this.distance(nearestGhost.x, nearestGhost.y);
-      if (distance < this.size) {
+      const distance = this.distance(nearestGhost.x, nearestGhost.y);
+      if (distance < this.size * config.separationRadiusMultiplier) {
         this.direction = this.towards(nearestGhost.x, nearestGhost.y) + 180;
       }
-    } else if (this.arcade.ghosts.length === 1 && !this.inked) {
+    } else if (
+      config.protectLastGhost &&
+      this.arcade.ghosts.length === 1 &&
+      !this.inked
+    ) {
       this.inkSelf();
     }
 
@@ -178,7 +185,7 @@ export class Ghost {
 
   inkSelf() {
     this.inked = true;
-    this.count = 100;
+    this.count = this.arcade.config.ghost.inkDurationSteps;
   }
 
   unInk() {

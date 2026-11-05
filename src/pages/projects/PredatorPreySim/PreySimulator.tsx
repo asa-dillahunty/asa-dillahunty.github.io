@@ -9,6 +9,9 @@ import { KonamiContext } from "../../../utils/KonamiContext";
 import { Arcade } from "./Arcade";
 import { Ghost } from "./Ghost";
 import { Pacman } from "./Pacman";
+import { createSimulationConfig } from "./SimulationConfig";
+
+const simulationConfig = createSimulationConfig();
 
 // --- React Component ---
 
@@ -57,13 +60,25 @@ const PreySimulator: React.FC = () => {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
-    const spriteSize = Math.sqrt((canvas.width * canvas.height) / 4000);
+    const spriteSize = Math.sqrt(
+      (canvas.width * canvas.height) /
+        simulationConfig.arcade.spriteAreaDivisor,
+    );
 
     if (currentIntervalRef.current) clearInterval(currentIntervalRef.current);
-    arcadeRef.current = new Arcade(canvas.width, canvas.height, spriteSize);
+    arcadeRef.current = new Arcade(
+      canvas.width,
+      canvas.height,
+      spriteSize,
+      simulationConfig,
+    );
 
-    const startingPacman = Math.ceil(350 / spriteSize);
-    const startingGhosts = startingPacman * 12;
+    const startingPacman = Math.ceil(
+      simulationConfig.arcade.initialPacmanScale / spriteSize,
+    );
+    const startingGhosts = Math.ceil(
+      startingPacman * simulationConfig.arcade.ghostsPerPacman,
+    );
 
     // Add initial Pacman and Ghost entities
     for (let i = 0; i < startingPacman; i++) {
