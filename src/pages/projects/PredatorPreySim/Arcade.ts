@@ -1,10 +1,10 @@
-import { Ghost } from "./Ghost";
-import { Pacman } from "./Pacman";
-import { createSimulationConfig } from "./SimulationConfig";
+import { Ghost } from "./Ghost.ts";
+import { Pacman } from "./Pacman.ts";
+import { createSimulationConfig } from "./SimulationConfig.ts";
 import type {
   SimulationConfig,
   SimulationConfigOverrides,
-} from "./SimulationConfig";
+} from "./SimulationConfig.ts";
 
 export class Arcade {
   readonly config: SimulationConfig;

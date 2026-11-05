@@ -7,8 +7,7 @@ import Navigation from "../../../components/Navigation";
 import { FaAngleDoubleDown } from "react-icons/fa";
 import { KonamiContext } from "../../../utils/KonamiContext";
 import { Arcade } from "./Arcade";
-import { Ghost } from "./Ghost";
-import { Pacman } from "./Pacman";
+import { createPopulatedArcade } from "./createPopulatedArcade";
 import { createSimulationConfig } from "./SimulationConfig";
 
 const simulationConfig = createSimulationConfig();
@@ -61,47 +60,12 @@ const PreySimulator: React.FC = () => {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
-    const spriteSize = Math.sqrt(
-      (canvas.width * canvas.height) /
-        simulationConfig.arcade.spriteAreaDivisor,
-    );
-
     if (currentIntervalRef.current) clearInterval(currentIntervalRef.current);
-    arcadeRef.current = new Arcade(
+    arcadeRef.current = createPopulatedArcade(
       canvas.width,
       canvas.height,
-      spriteSize,
       simulationConfig,
     );
-
-    const startingPacman = Math.ceil(
-      simulationConfig.arcade.initialPacmanScale / spriteSize,
-    );
-    const startingGhosts = Math.ceil(
-      startingPacman * simulationConfig.arcade.ghostsPerPacman,
-    );
-
-    // Add initial Pacman and Ghost entities
-    for (let i = 0; i < startingPacman; i++) {
-      arcadeRef.current.addPacman(
-        new Pacman(
-          arcadeRef.current,
-          Math.random() * canvas.width,
-          Math.random() * canvas.height,
-          spriteSize,
-        ),
-      );
-    }
-    for (let i = 0; i < startingGhosts; i++) {
-      arcadeRef.current.addGhost(
-        new Ghost(
-          arcadeRef.current,
-          Math.random() * canvas.width,
-          Math.random() * canvas.height,
-          spriteSize,
-        ),
-      );
-    }
     startGameLoop(30, ctx);
   };
 

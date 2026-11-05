@@ -1,4 +1,4 @@
-import { Arcade } from "./Arcade";
+import type { Arcade } from "./Arcade.ts";
 
 const Ghost_Colors = ["lightblue", "red", "orange", "pink"];
 

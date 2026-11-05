@@ -1,0 +1,13 @@
+{
+  "maxWorkers": 8,
+  "config": {
+    "ghost": { "protectLastGhost": false }
+  },
+  "options": {
+    "width": 1280,
+    "height": 720,
+    "runs": 5,
+    "maxSteps": 10000,
+    "maxPopulation": 10000
+  }
+}
