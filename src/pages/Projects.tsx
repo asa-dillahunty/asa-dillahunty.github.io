@@ -20,13 +20,16 @@ import { SiFirebase } from "react-icons/si";
 import {
   TbBrandFirebase,
   TbBrandJavascript,
+  TbBrandSass,
   TbBrandSpotify,
+  TbBrandThreejs,
   TbBrandTypescript,
 } from "react-icons/tb";
 import { FaJava } from "react-icons/fa";
 import { RiGeminiLine } from "react-icons/ri";
 import { PiBracketsCurly } from "react-icons/pi";
 import { GiBarrier } from "react-icons/gi";
+import { LuDatabaseZap } from "react-icons/lu";
 export const PROJECT_HEADER_ID = "projects";
 
 export default function Projects() {
@@ -82,9 +85,12 @@ const technologyList: ProjectTechnology[] = [
   { name: "Firebase", icon: <SiFirebase /> },
   { name: "Firestore", icon: <TbBrandFirebase /> },
   { name: "Firebase Functions", icon: <PiBracketsCurly /> },
+  { name: "Firebase Realtime Database", icon: <LuDatabaseZap /> },
+  { name: "ThreeJS", icon: <TbBrandThreejs /> },
   { name: "Authentication", icon: <SiFirebase /> },
   { name: "Spotify API", icon: <TbBrandSpotify /> },
-  { name: "Gemini API Integration", icon: <RiGeminiLine /> },
+  { name: "Gemini Flash", icon: <RiGeminiLine /> },
+  { name: "Sass", icon: <TbBrandSass /> },
 ];
 
 const projectList: ProjectCardProps[] = [
@@ -114,10 +120,12 @@ const projectList: ProjectCardProps[] = [
       "Jeopardy but instead of clues, songs play, and users guess the song's artist. Currently invite only.",
     technologies: [
       getTech("Typescript"),
+      getTech("Sass"),
       getTech("Firestore"),
-      getTech("Spotify API"),
-      getTech("Gemini API Integration"),
       getTech("Firebase Functions"),
+      getTech("Firebase Realtime Database"),
+      getTech("Spotify API"),
+      getTech("Gemini Flash"),
     ],
     destinationUrl: "https://musical-jeopardy.firebaseapp.com/",
     imgUrl: "https://musical-jeopardy.firebaseapp.com/logoFull.png",
@@ -144,7 +152,11 @@ const projectList: ProjectCardProps[] = [
     title: "Qubic Tic Tac Toe",
     description:
       "3 Dimensional Tic Tac Toe with a simple 2D interface. Includes a point-based bot to play against.",
-    technologies: [getTech("Javascript"), getTech("Firebase")],
+    technologies: [
+      getTech("Javascript"),
+      getTech("Firebase Realtime Database"),
+      getTech("ThreeJS"),
+    ],
     destinationUrl: "https://asa-dillahunty.github.io/QubicTicTacToe/",
     imgUrl: QubicTicTacToeImgUrl,
   },
