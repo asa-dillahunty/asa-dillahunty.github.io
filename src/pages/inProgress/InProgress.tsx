@@ -46,9 +46,9 @@ function SimpleProjectCard({ project }: { project: SimpleProject }) {
         cardStyles.proj + (konamiActivated ? " " + cardStyles.static : "")
       }
     >
+      <a href={project.destinationUrl}>{project.title}</a>
       {project.imgUrl && <img src={project.imgUrl} />}
       {!project.imgUrl && project.icon && project.icon}
-      <a href={project.destinationUrl}>{project.title}</a>
     </li>
   );
 }

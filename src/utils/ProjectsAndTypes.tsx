@@ -7,8 +7,9 @@ import {
   TbBrandSpotify,
   TbBrandThreejs,
   TbBrandTypescript,
+  TbGhost3,
 } from "react-icons/tb";
-import { FaJava } from "react-icons/fa";
+import { FaJava, FaKeyboard } from "react-icons/fa";
 import { RiGeminiLine } from "react-icons/ri";
 import { PiBracketsCurly } from "react-icons/pi";
 import { LuDatabaseZap } from "react-icons/lu";
@@ -23,7 +24,8 @@ import MarsCitiesImgUrl from "../assets/images/marsCities.png";
 import AsciiImgUrl from "../assets/images/phant.png";
 import { BsGrid3X2Gap } from "react-icons/bs";
 import { TbGrid4X4 } from "react-icons/tb";
-import { GiRose } from "react-icons/gi";
+import { GiMountainClimbing, GiRose } from "react-icons/gi";
+import { FaSackDollar } from "react-icons/fa6";
 
 export type ProjectCardProps = {
   title: string;
@@ -36,8 +38,11 @@ export type ProjectCardProps = {
 
 // this builds the BaseSimpleProject type from the ProjectCardProps type, omitting imgUrl and technologies
 // it then joins technologies as an optional property
-type BaseSimpleProject = Omit<ProjectCardProps, "imgUrl" | "technologies"> &
-  Partial<Pick<ProjectCardProps, "technologies">>;
+type BaseSimpleProject = Omit<
+  ProjectCardProps,
+  "imgUrl" | "technologies" | "description"
+> &
+  Partial<Pick<ProjectCardProps, "technologies" | "description">>;
 
 // this makes either imgUrl or icon required. You must have at least one
 export type SimpleProject = BaseSimpleProject &
@@ -120,46 +125,35 @@ export function getShowCasedProjects(): ProjectCardProps[] {
 export function getInProgressProjectList(): SimpleProject[] {
   return [
     {
-      title: "Jeopardy",
-      destinationUrl: "/in-progress/jeopardy/",
-      description: "",
-      icon: <BsGrid3X2Gap />,
-    },
-    {
-      title: "Sudoku",
-      destinationUrl: "/in-progress/sudoku/",
-      description: "",
-      icon: <TbGrid4X4 />,
-    },
-    {
-      title: "Drivel Generator",
-      destinationUrl: "/in-progress/drivel/",
-      description: "",
-    },
-    {
       title: "Dead By Daylight Streak Helper",
       destinationUrl: "https://asa-dillahunty.github.io/dbd-streak-helper/",
-      description: "",
+      imgUrl: "https://deadbydaylight.wiki.gg/images/IconHelp_Sacrificed.png",
     },
     {
       title: "Side Bet",
       destinationUrl: "/in-progress/sidebet/",
-      description: "",
+      icon: <FaSackDollar />,
+    },
+    {
+      title: "Drivel Generator",
+      destinationUrl: "/in-progress/drivel/",
+      icon: <FaKeyboard />,
+    },
+    {
+      title: "Sudoku",
+      destinationUrl: "/in-progress/sudoku/",
+      icon: <TbGrid4X4 />,
     },
     {
       title: "Dungeon Generation",
       destinationUrl: "https://asa-dillahunty.github.io/Dungeon-Generation/",
-      description: "",
+      icon: <TbGhost3 />,
     },
     {
       title: "Subway Surfers and Markov Chains",
       destinationUrl: "/in-progress/subway-surfers-markov-chains",
-      description: "",
-    },
-    {
-      title: "Olympic Fantasy Climbing Draft",
-      destinationUrl: "climbing/",
-      description: "",
+      imgUrl:
+        "https://subwaygames.io/cache/data/image/options/subway-surfers-games-faviconpng-m512x512.png",
     },
   ];
 }
@@ -167,9 +161,18 @@ export function getInProgressProjectList(): SimpleProject[] {
 export function getArchivedProjectList(): SimpleProject[] {
   return [
     {
+      title: "Jeopardy",
+      destinationUrl: "/in-progress/jeopardy/",
+      icon: <BsGrid3X2Gap />,
+    },
+    {
+      title: "Olympic Fantasy Climbing Draft",
+      destinationUrl: "climbing/",
+      icon: <GiMountainClimbing />,
+    },
+    {
       title: "Draft A Date",
       destinationUrl: "draftadate/",
-      description: "",
       icon: <GiRose />,
     },
     {
