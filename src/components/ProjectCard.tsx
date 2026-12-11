@@ -1,22 +1,9 @@
 import { Link } from "react-router-dom";
 import styles from "./stylesheets/ProjectCard.module.scss";
 import { IoCode } from "react-icons/io5";
-import { ReactElement, useContext } from "react";
+import { useContext } from "react";
 import { KonamiContext } from "../utils/KonamiContext";
-
-export type ProjectCardProps = {
-  title: string;
-  description: string;
-  technologies: ProjectTechnology[];
-  imgUrl: string;
-  destinationUrl: string;
-  imageBorder?: boolean;
-};
-
-export type ProjectTechnology = {
-  name: string;
-  icon?: ReactElement;
-};
+import { ProjectCardProps } from "../utils/ProjectsAndTypes";
 
 export default function ProjectCard({
   title,

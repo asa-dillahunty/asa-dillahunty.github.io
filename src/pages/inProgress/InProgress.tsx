@@ -1,98 +1,54 @@
 import styles from "../projects/stylesheets/ProjectPage.module.scss";
+import cardStyles from "./stylesheets/InProgress.module.scss";
 import PageContainer from "../PageContainer";
-import BombGameImgUrl from "../../assets/images/bombGame.png";
-import MarsCitiesImgUrl from "../../assets/images/marsCities.png";
-import AsciiImgUrl from "../../assets/images/phant.png";
-// import BouncingBall from "../inProgress/BouncingBall";
+import {
+  getArchivedProjectList,
+  getInProgressProjectList,
+  SimpleProject,
+} from "../../utils/ProjectsAndTypes";
+
+import { KonamiContext } from "../../utils/KonamiContext";
+import { useContext } from "react";
 
 export default function InProgress() {
+  const inProgressProjectList = getInProgressProjectList();
+  const archivedProjectList = getArchivedProjectList();
   return (
     <PageContainer header="In Progress">
       <main className={styles.main}>
-        {/* <BouncingBall /> */}
         <ul className={styles.linkList}>
           {inProgressProjectList.map((project) => {
-            return (
-              <li
-                key={project.title}
-                onClick={() => (window.location.href = project.destinationUrl)}
-              >
-                <a href={project.destinationUrl}>{project.title}</a>
-              </li>
-            );
+            return <SimpleProjectCard key={project.title} project={project} />;
           })}
         </ul>
         <h2>Old Projects</h2>
+        <blockquote>
+          <p>"A work is never completed, but merely abandoned"</p>
+          <footer>— Paul Valéry</footer>
+        </blockquote>
         <ul className={styles.linkList}>
-          {archivedProjectList.map((project) => {
-            return (
-              <li
-                key={project.title}
-                onClick={() => (window.location.href = project.destinationUrl)}
-              >
-                <a href={project.destinationUrl}>{project.title}</a>
-              </li>
-            );
-          })}
+          {archivedProjectList.map((project) => (
+            <SimpleProjectCard key={project.title} project={project} />
+          ))}
         </ul>
       </main>
     </PageContainer>
   );
 }
 
-interface SimpleProject {
-  title: string;
-  destinationUrl: string;
-  [key: string]: any; // allows any other property to exist
+function SimpleProjectCard({ project }: { project: SimpleProject }) {
+  const { konamiActivated } = useContext(KonamiContext);
+  return (
+    <li
+      key={project.title}
+      onClick={() => (window.location.href = project.destinationUrl)}
+      className={
+        cardStyles.proj + (konamiActivated ? " " + cardStyles.static : "")
+      }
+    >
+      {project.imgUrl && <img src={project.imgUrl} />}
+      {!project.imgUrl && project.icon && project.icon}
+      <a href={project.destinationUrl}>{project.title}</a>
+    </li>
+  );
 }
-
-const inProgressProjectList: SimpleProject[] = [
-  { title: "Jeopardy", destinationUrl: "/in-progress/jeopardy/" },
-  { title: "Sudoku", destinationUrl: "/in-progress/sudoku/" },
-  { title: "Drivel Generator", destinationUrl: "/in-progress/drivel/" },
-  {
-    title: "Dead By Daylight Streak Helper",
-    destinationUrl: "https://asa-dillahunty.github.io/dbd-streak-helper/",
-  },
-  { title: "Side Bet", destinationUrl: "/in-progress/sidebet/" },
-  {
-    title: "Dungeon Generation",
-    destinationUrl: "https://asa-dillahunty.github.io/Dungeon-Generation/",
-  },
-  {
-    title: "Subway Surfers and Markov Chains",
-    destinationUrl: "/in-progress/subway-surfers-markov-chains",
-  },
-  {
-    title: "Olympic Fantasy Climbing Draft",
-    destinationUrl: "climbing/",
-  },
-];
-
-const archivedProjectList: SimpleProject[] = [
-  {
-    title: "Draft A Date",
-    destinationUrl: "draftadate/",
-  },
-  {
-    title: "Capture the Flag",
-    description:
-      "Simple AI's were created to play capture the flag on a 2D plane.",
-    destinationUrl: "/projects/capture-the-flag",
-    imgUrl: BombGameImgUrl,
-  },
-  {
-    title: "Path Finding",
-    description:
-      "Cities were built on a terrain map, and then connected using Dijkstra's algorithm.",
-    destinationUrl: "/projects/mars-paths",
-    imgUrl: MarsCitiesImgUrl,
-  },
-  {
-    title: "ASCII It!",
-    description:
-      "This program was written for Crimson Hacks. It converts images compatible with JAVA's BufferedImage class into ASCII representations.",
-    destinationUrl: "/projects/ascii-art",
-    imgUrl: AsciiImgUrl,
-  },
-];

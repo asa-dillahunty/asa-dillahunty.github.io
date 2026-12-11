@@ -1,0 +1,10 @@
+.proj {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  img {
+    max-width: 5rem;
+  }
+}
