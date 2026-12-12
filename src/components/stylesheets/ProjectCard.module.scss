@@ -226,11 +226,22 @@ h3 {
 
     .title {
       transform: translateY(-1.5rem);
-      rotate: -10deg;
     }
 
     .summary {
       transform: translateY(1.5rem);
+    }
+  }
+
+  &:nth-child(even):hover {
+    // this selector is necessary because when the scss compiles, if transform and rotate are in the same class
+    //  it will combine them, and so when I try to overwrite 'rotate' with more specificity it actually
+    //  keeps the first rotate (now located in the transform property) and just rotates it again
+    .title {
+      rotate: -10deg;
+    }
+
+    .summary {
       rotate: 10deg;
     }
   }
@@ -248,16 +259,10 @@ h3 {
 
 @media only screen and (max-width: 600px) {
   .proj {
-    // max-width: 80%; now handled in the card mixin
-
     .words {
       margin: auto;
       padding: 0;
       width: 90%;
-
-      // h3 {
-      //   font-size: 1.5rem; now handled in the cardTitle mixin
-      // }
     }
 
     .image {
