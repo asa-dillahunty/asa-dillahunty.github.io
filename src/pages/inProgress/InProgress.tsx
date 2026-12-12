@@ -1,5 +1,4 @@
-import styles from "../projects/stylesheets/ProjectPage.module.scss";
-import cardStyles from "./stylesheets/InProgress.module.scss";
+import styles from "./stylesheets/InProgress.module.scss";
 import PageContainer from "../PageContainer";
 import {
   getArchivedProjectList,
@@ -14,8 +13,9 @@ export default function InProgress() {
   const inProgressProjectList = getInProgressProjectList();
   const archivedProjectList = getArchivedProjectList();
   return (
-    <PageContainer header="In Progress">
+    <PageContainer>
       <main className={styles.main}>
+        <h2>In Progress</h2>
         <ul className={styles.linkList}>
           {inProgressProjectList.map((project) => {
             return <SimpleProjectCard key={project.title} project={project} />;
@@ -42,10 +42,10 @@ function SimpleProjectCard({ project }: { project: SimpleProject }) {
     <li
       key={project.title}
       onClick={() => (window.location.href = project.destinationUrl)}
-      className={
-        cardStyles.proj + (konamiActivated ? " " + cardStyles.static : "")
-      }
+      className={styles.proj + (konamiActivated ? " " + styles.static : "")}
     >
+      <p className={styles.description}>{project.description}</p>
+
       <a href={project.destinationUrl}>{project.title}</a>
       {project.imgUrl && <img src={project.imgUrl} />}
       {!project.imgUrl && project.icon && project.icon}

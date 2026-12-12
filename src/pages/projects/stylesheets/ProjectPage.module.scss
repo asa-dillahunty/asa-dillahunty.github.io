@@ -94,22 +94,3 @@ ul.linkList {
   margin-inline: 0;
   padding-inline: 0;
 }
-
-blockquote {
-  padding-inline: 1.5rem;
-  border-inline-start: 1px solid #98838e;
-  border-inline-end: 1px solid #98838e;
-
-  p,
-  footer {
-    padding: 0.25rem;
-    margin: 0;
-    width: 100%;
-  }
-
-  footer {
-    box-sizing: border-box;
-    align-items: flex-end;
-    padding-right: 5ch;
-  }
-}

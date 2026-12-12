@@ -6,7 +6,7 @@ import styles from "./stylesheets/PageContainer.module.scss";
 import { classCombine } from "../utils/utils";
 
 interface PageContainerProps {
-  header: string;
+  header?: string;
   className?: string;
 }
 
@@ -19,7 +19,7 @@ export default function PageContainer({
     <>
       <header className={classCombine(styles.header, className)}>
         <Navigation />
-        <h1>{header}</h1>
+        {header && <h1>{header}</h1>}
       </header>
       {children}
       <Footer />
