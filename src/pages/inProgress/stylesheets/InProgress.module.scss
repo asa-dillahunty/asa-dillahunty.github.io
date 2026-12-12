@@ -8,6 +8,7 @@ main.main {
   h2 {
     align-self: flex-start;
     border-bottom: 0.25rem solid var(--maze-solution);
+    border-bottom: 0.25rem solid $maze-enqueued-light;
   }
 }
 
@@ -36,12 +37,16 @@ ul.linkList {
     transition: all 0.3s;
     width: 45ch;
     height: var(--list-description-height);
-    border: 0.2rem solid var(--bg-main);
 
     &:hover {
       background-color: var(--bg-secondary);
       border-color: var(--maze-solution);
       text-decoration: underline;
+
+      .wordWrapper {
+        border-color: var(--maze-solution);
+        // border-color: $maze-enqueued-light;
+      }
 
       & ~ li {
         transform: translateY(var(--list-description-height));
@@ -53,16 +58,21 @@ ul.linkList {
       }
     }
 
+    .wordWrapper,
+    .descriptionWrapper {
+      box-sizing: border-box;
+      width: 100%;
+      height: 100%;
+      padding: var(--list-padding);
+      border: 0.2rem solid var(--bg-main);
+    }
+
     .wordWrapper {
       &:hover {
         cursor: pointer;
       }
       position: relative;
-      box-sizing: border-box;
-      padding: var(--list-padding);
       z-index: 1;
-      width: 100%;
-      height: 100%;
       background-color: inherit;
 
       @include flex-default(row);
@@ -85,13 +95,14 @@ ul.linkList {
       width: 100%;
       height: 100%;
 
-      div.descriptionWrapper {
+      .descriptionWrapper {
         @include flex-default(row);
-        width: 90%;
-        height: 90%;
 
-        box-sizing: border-box;
-        padding: var(--list-padding);
+        --triangle-width: 2rem;
+        position: relative;
+        border-top-width: 0;
+        // border-left-width: 0.2rem;
+        padding-left: calc(var(--list-padding) + var(--triangle-width));
 
         background-color: color-mix(
           in srgb,
@@ -99,8 +110,17 @@ ul.linkList {
           var(--bg-secondary) 20%
         );
 
-        border: 0.2rem solid var(--maze-solution);
-        // border-radius: 0 0 1rem 1rem;
+        border-color: var(--maze-solution);
+
+        &::before {
+          content: "";
+          position: absolute;
+          inset: 0 auto 0 0;
+          width: var(--triangle-width);
+          background-color: var(--maze-solution);
+          clip-path: polygon(0 0, 100% 0, 0 100%);
+          pointer-events: none;
+        }
 
         p {
           text-align: justify;
