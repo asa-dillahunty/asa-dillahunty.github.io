@@ -41,14 +41,21 @@ function SimpleProjectCard({ project }: { project: SimpleProject }) {
   return (
     <li
       key={project.title}
-      onClick={() => (window.location.href = project.destinationUrl)}
       className={styles.proj + (konamiActivated ? " " + styles.static : "")}
     >
-      <p className={styles.description}>{project.description}</p>
-
-      <a href={project.destinationUrl}>{project.title}</a>
-      {project.imgUrl && <img src={project.imgUrl} />}
-      {!project.imgUrl && project.icon && project.icon}
+      <div className={styles.descriptionDrawer}>
+        <div className={styles.descriptionWrapper}>
+          <p className={styles.description}>{project.description}</p>
+        </div>
+      </div>
+      <div
+        className={styles.wordWrapper}
+        onClick={() => (window.location.href = project.destinationUrl)}
+      >
+        <a href={project.destinationUrl}>{project.title}</a>
+        {project.imgUrl && <img src={project.imgUrl} />}
+        {!project.imgUrl && project.icon && project.icon}
+      </div>
     </li>
   );
 }

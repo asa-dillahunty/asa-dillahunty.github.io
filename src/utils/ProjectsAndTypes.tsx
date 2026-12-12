@@ -11,7 +11,7 @@ import {
 } from "react-icons/tb";
 import { FaJava, FaKeyboard } from "react-icons/fa";
 import { RiGeminiLine } from "react-icons/ri";
-import { PiBracketsCurly } from "react-icons/pi";
+import { PiBracketsCurly, PiNumberOneFill } from "react-icons/pi";
 import { LuDatabaseZap } from "react-icons/lu";
 
 import LetterBoxedImgUrl from "../assets/images/letterboxed.png";
@@ -22,10 +22,9 @@ import MayflyImgUrl from "../assets/images/mayfly-minimal-black2.png";
 import BombGameImgUrl from "../assets/images/bombGame.png";
 import MarsCitiesImgUrl from "../assets/images/marsCities.png";
 import AsciiImgUrl from "../assets/images/phant.png";
-import { BsGrid3X2Gap } from "react-icons/bs";
-import { TbGrid4X4 } from "react-icons/tb";
 import { GiMountainClimbing, GiRose } from "react-icons/gi";
 import { FaSackDollar } from "react-icons/fa6";
+import { BiSolidBellRing } from "react-icons/bi";
 
 export type ProjectCardProps = {
   title: string;
@@ -38,11 +37,8 @@ export type ProjectCardProps = {
 
 // this builds the BaseSimpleProject type from the ProjectCardProps type, omitting imgUrl and technologies
 // it then joins technologies as an optional property
-type BaseSimpleProject = Omit<
-  ProjectCardProps,
-  "imgUrl" | "technologies" | "description"
-> &
-  Partial<Pick<ProjectCardProps, "technologies" | "description">>;
+type BaseSimpleProject = Omit<ProjectCardProps, "imgUrl" | "technologies"> &
+  Partial<Pick<ProjectCardProps, "technologies">>;
 
 // this makes either imgUrl or icon required. You must have at least one
 export type SimpleProject = BaseSimpleProject &
@@ -128,20 +124,20 @@ export function getInProgressProjectList(): SimpleProject[] {
       title: "Dead By Daylight Streak Helper",
       destinationUrl: "https://asa-dillahunty.github.io/dbd-streak-helper/",
       imgUrl: "https://deadbydaylight.wiki.gg/images/IconHelp_Sacrificed.png",
-      description: "Helper for DBD stuff",
+      description: "Tool to help track progress in DBD challenges",
     },
     {
       title: "Dungeon Generation",
       destinationUrl: "https://asa-dillahunty.github.io/Dungeon-Generation/",
       icon: <TbGhost3 />,
-      description: "Old school",
+      description: "Minigame with randomly generating puzzles",
     },
     {
       title: "Side Bet",
       destinationUrl: "/in-progress/sidebet/",
       icon: <FaSackDollar />,
       description:
-        "Gambling on Polymarket makes social events more fun. Want to watch the Oscars and flex your prediction skills? Use a fake betting market to own your friends",
+        "Gambling on Polymarket makes social events more fun. Watch the Oscars and flex your prediction skills with fake money",
     },
     {
       title: "Subway Surfers and Markov Chains",
@@ -155,13 +151,13 @@ export function getInProgressProjectList(): SimpleProject[] {
       destinationUrl: "/in-progress/drivel/",
       icon: <FaKeyboard />,
       description:
-        "Idle game where you play as a zoo owner that exploits their animals to sell AI training data",
+        "Idle game where you exploit animals by using them to generate AI training sets",
     },
     {
       title: "Sudoku",
       destinationUrl: "/in-progress/sudoku/",
-      icon: <TbGrid4X4 />,
-      description: "I'm VERY slowly building Sudoku in the HTML canvas",
+      icon: <PiNumberOneFill />,
+      description: "VERY slowly building Sudoku in the HTML canvas",
     },
   ];
 }
@@ -171,12 +167,14 @@ export function getArchivedProjectList(): SimpleProject[] {
     {
       title: "Jeopardy",
       destinationUrl: "/in-progress/jeopardy/",
-      icon: <BsGrid3X2Gap />,
+      icon: <BiSolidBellRing />,
+      description:
+        "Simple, static Jeopardy board built for personal friend presentation",
     },
     {
       title: "Capture the Flag",
       description:
-        "Simple AI's were created to play capture the flag on a 2D plane.",
+        "Simple AIs were created to play capture the flag on a 2D plane",
       destinationUrl: "/projects/capture-the-flag",
       imgUrl: BombGameImgUrl,
     },
@@ -184,18 +182,19 @@ export function getArchivedProjectList(): SimpleProject[] {
       title: "Olympic Fantasy Climbing Draft",
       destinationUrl: "climbing/",
       icon: <GiMountainClimbing />,
+      description:
+        "Draft climbers from the 2020 Olympic Slate to compete against your friends",
     },
     {
       title: "ASCII It!",
-      description:
-        "This program was written for Crimson Hacks. It converts images compatible with JAVA's BufferedImage class into ASCII representations.",
+      description: "Image to ASCII art converter built for Crimson Hacks",
       destinationUrl: "/projects/ascii-art",
       imgUrl: AsciiImgUrl,
     },
     {
       title: "Path Finding",
       description:
-        "Cities were built on a terrain map, and then connected using Dijkstra's algorithm.",
+        "Generated optimal routes to connect cities on a mountainous terrain map using Dijkstra's algorithm",
       destinationUrl: "/projects/mars-paths",
       imgUrl: MarsCitiesImgUrl,
     },
@@ -203,6 +202,7 @@ export function getArchivedProjectList(): SimpleProject[] {
       title: "Draft A Date",
       destinationUrl: "draftadate/",
       icon: <GiRose />,
+      description: "Simple front-end only dating app built for Auburn Hacks",
     },
   ];
 }

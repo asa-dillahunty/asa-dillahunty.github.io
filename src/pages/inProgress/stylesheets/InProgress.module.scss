@@ -1,8 +1,9 @@
+@use "../../../variables.scss" as *;
+
 main.main {
   max-width: 70ch;
   margin: auto;
   padding: 2rem;
-  // align-items: start;
 
   h2 {
     align-self: flex-start;
@@ -11,10 +12,7 @@ main.main {
 }
 
 .proj {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
+  @include flex-default(row);
   gap: 2rem;
   $imageWidth: 2.5rem;
 
@@ -26,45 +24,89 @@ main.main {
   }
 }
 
-.linkList {
-  display: flex;
-  flex-direction: column;
+ul.linkList {
+  @include flex-default(column);
   justify-content: start;
+  --list-description-height: 5rem;
 
   li {
+    --list-padding: 1rem;
     position: relative;
-    padding: 1rem;
     background-color: var(--bg-main);
-    // transition: background-color transform 0.3s;
     transition: all 0.3s;
     width: 45ch;
-    z-index: 1;
+    height: var(--list-description-height);
+    border: 0.2rem solid var(--bg-main);
 
     &:hover {
-      cursor: pointer;
       background-color: var(--bg-secondary);
+      border-color: var(--maze-solution);
       text-decoration: underline;
 
       & ~ li {
-        transform: translateY(5rem);
-        // background-color: red;
+        transform: translateY(var(--list-description-height));
       }
 
-      p.description {
+      .descriptionDrawer {
         opacity: 1;
         top: 100%;
       }
     }
 
-    p.description {
-      transition:
-        opacity,
-        top 0.5s;
+    .wordWrapper {
+      &:hover {
+        cursor: pointer;
+      }
+      position: relative;
+      box-sizing: border-box;
+      padding: var(--list-padding);
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      background-color: inherit;
 
-      z-index: 0;
+      @include flex-default(row);
+      justify-content: space-between;
+    }
+
+    .descriptionDrawer {
+      @include flex-default(row);
+      align-items: flex-start;
+
+      transition: all 0.75s;
+      box-sizing: border-box;
+
+      font-size: 0.75rem;
       top: 0;
+      left: 0;
       opacity: 0;
       position: absolute;
+
+      width: 100%;
+      height: 100%;
+
+      div.descriptionWrapper {
+        @include flex-default(row);
+        width: 90%;
+        height: 90%;
+
+        box-sizing: border-box;
+        padding: var(--list-padding);
+
+        background-color: color-mix(
+          in srgb,
+          var(--bg-main) 80%,
+          var(--bg-secondary) 20%
+        );
+
+        border: 0.2rem solid var(--maze-solution);
+        // border-radius: 0 0 1rem 1rem;
+
+        p {
+          text-align: justify;
+          margin: 0;
+        }
+      }
     }
   }
 
@@ -72,13 +114,12 @@ main.main {
     text-decoration: none;
     color: inherit;
   }
-}
 
-ul.linkList {
   list-style-type: none;
   margin-block: 0;
   margin-inline: 0;
   padding-inline: 0;
+  margin-bottom: var(--list-description-height);
 }
 
 blockquote {
