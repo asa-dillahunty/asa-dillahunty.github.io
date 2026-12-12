@@ -8,6 +8,7 @@ import {
 
 import { KonamiContext } from "../../utils/KonamiContext";
 import { useContext } from "react";
+import { BsTextLeft } from "react-icons/bs";
 
 export default function InProgress() {
   const inProgressProjectList = getInProgressProjectList();
@@ -45,6 +46,7 @@ function SimpleProjectCard({ project }: { project: SimpleProject }) {
     >
       <div className={styles.descriptionDrawer}>
         <div className={styles.descriptionWrapper}>
+          <BsTextLeft />
           <p className={styles.description}>{project.description}</p>
         </div>
       </div>
@@ -53,8 +55,20 @@ function SimpleProjectCard({ project }: { project: SimpleProject }) {
         onClick={() => (window.location.href = project.destinationUrl)}
       >
         <a href={project.destinationUrl}>{project.title}</a>
-        {project.imgUrl && <img src={project.imgUrl} />}
-        {!project.imgUrl && project.icon && project.icon}
+        {project.imgUrl && (
+          <img className={styles.projPreview} src={project.imgUrl} />
+        )}
+        {!project.imgUrl && project.icon && (
+          <span
+            className={
+              project.title === "Dungeon Generation"
+                ? styles.projPreview + " " + styles.projPreviewGrows
+                : styles.projPreview
+            }
+          >
+            {project.icon}
+          </span>
+        )}
       </div>
     </li>
   );

@@ -7,7 +7,6 @@ import {
   TbBrandSpotify,
   TbBrandThreejs,
   TbBrandTypescript,
-  TbGhost3,
 } from "react-icons/tb";
 import { FaJava, FaKeyboard } from "react-icons/fa";
 import { RiGeminiLine } from "react-icons/ri";
@@ -25,6 +24,7 @@ import AsciiImgUrl from "../assets/images/phant.png";
 import { GiMountainClimbing, GiRose } from "react-icons/gi";
 import { FaSackDollar } from "react-icons/fa6";
 import { BiSolidBellRing } from "react-icons/bi";
+import GhostSprite from "../components/GhostSprite";
 
 export type ProjectCardProps = {
   title: string;
@@ -129,7 +129,7 @@ export function getInProgressProjectList(): SimpleProject[] {
     {
       title: "Dungeon Generation",
       destinationUrl: "https://asa-dillahunty.github.io/Dungeon-Generation/",
-      icon: <TbGhost3 />,
+      icon: <GhostSprite />,
       description: "Minigame with randomly generating puzzles",
     },
     {

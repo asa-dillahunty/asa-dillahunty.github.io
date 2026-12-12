@@ -8,7 +8,6 @@ main.main {
   h2 {
     align-self: flex-start;
     border-bottom: 0.25rem solid var(--maze-solution);
-    // border-bottom: 0.25rem solid $maze-enqueued;
   }
 }
 
@@ -17,11 +16,20 @@ main.main {
   gap: 2rem;
   $imageWidth: 2.5rem;
 
-  img {
-    max-width: $imageWidth;
-  }
-  svg {
+  .projPreview {
+    @include flex-default(column);
     font-size: $imageWidth;
+    width: $imageWidth;
+    max-width: $imageWidth;
+
+    &.projPreviewGrows {
+      transition: scale 0.5s;
+
+      &:hover {
+        transition: scale 10s;
+        scale: 10;
+      }
+    }
   }
 }
 
@@ -97,12 +105,11 @@ ul.linkList {
 
       .descriptionWrapper {
         @include flex-default(row);
+        gap: 1rem;
 
         --triangle-width: 2rem;
         position: relative;
         border-top-width: 0;
-        // border-left-width: 0.2rem;
-        padding-left: calc(var(--list-padding) + var(--triangle-width));
 
         background-color: color-mix(
           in srgb,
@@ -110,21 +117,19 @@ ul.linkList {
           var(--bg-secondary) 20%
         );
 
-        border-color: var(--maze-solution);
+        border-color: var(--bg-secondary);
 
-        &::before {
-          content: "";
-          position: absolute;
-          inset: 0 auto 0 0;
-          width: var(--triangle-width);
-          background-color: var(--maze-solution);
-          clip-path: polygon(0 0, 100% 0, 0 100%);
-          pointer-events: none;
+        svg {
+          color: var(--maze-solution);
+          width: 1.5ch;
+          font-size: 2.5rem;
         }
+        justify-content: space-between;
 
         p {
           text-align: justify;
           margin: 0;
+          flex: 1;
         }
       }
     }
@@ -144,10 +149,9 @@ ul.linkList {
 
 blockquote {
   padding-inline: 1.5rem;
-  // border-inline-start: 0.2rem solid $maze-enqueued;
-  border-inline-end: 0.2rem solid $maze-enqueued;
+  border-inline-start: 0.2rem solid $maze-enqueued;
   max-width: 32ch;
-  align-self: flex-end;
+  align-self: flex-start;
 
   p,
   footer {
