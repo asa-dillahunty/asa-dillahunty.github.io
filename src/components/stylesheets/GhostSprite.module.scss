@@ -1,0 +1,21 @@
+.sprite {
+  display: inline-block;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  background-position: left top;
+  background-size: 200% 200%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sprite {
+    animation: flap 2s steps(2, jump-none) infinite;
+  }
+}
+
+@keyframes flap {
+  to {
+    background-position: right top;
+  }
+}
