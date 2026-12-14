@@ -12,6 +12,9 @@ import { FaJava, FaKeyboard } from "react-icons/fa";
 import { RiGeminiLine } from "react-icons/ri";
 import { PiBracketsCurly, PiNumberOneFill } from "react-icons/pi";
 import { LuDatabaseZap } from "react-icons/lu";
+import { GiMountainClimbing, GiRose } from "react-icons/gi";
+import { FaSackDollar } from "react-icons/fa6";
+import { BiSolidBellRing } from "react-icons/bi";
 
 import LetterBoxedImgUrl from "../assets/images/letterboxed.png";
 import MazePreviewImgUrl from "../assets/images/mazePreview.png";
@@ -21,9 +24,7 @@ import MayflyImgUrl from "../assets/images/mayfly-minimal-black2.png";
 import BombGameImgUrl from "../assets/images/bombGame.png";
 import MarsCitiesImgUrl from "../assets/images/marsCities.png";
 import AsciiImgUrl from "../assets/images/phant.png";
-import { GiMountainClimbing, GiRose } from "react-icons/gi";
-import { FaSackDollar } from "react-icons/fa6";
-import { BiSolidBellRing } from "react-icons/bi";
+import PlateImage from "../assets/images/peachy.jpeg";
 import GhostSprite from "../components/GhostSprite";
 
 export type ProjectCardProps = {
@@ -158,6 +159,12 @@ export function getInProgressProjectList(): SimpleProject[] {
       destinationUrl: "/in-progress/sudoku/",
       icon: <PiNumberOneFill />,
       description: "VERY slowly building Sudoku in the HTML canvas",
+    },
+    {
+      title: "Plate Mate",
+      destinationUrl: "/in-progress/plate-mate/",
+      imgUrl: PlateImage,
+      description: "Personal Flock system",
     },
   ];
 }
