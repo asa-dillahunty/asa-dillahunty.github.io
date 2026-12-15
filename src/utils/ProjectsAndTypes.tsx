@@ -25,6 +25,7 @@ import { GiMountainClimbing, GiRose } from "react-icons/gi";
 import { FaSackDollar } from "react-icons/fa6";
 import { BiSolidBellRing } from "react-icons/bi";
 import GhostSprite from "../components/GhostSprite";
+import MazeCanvas from "../components/MazeCanvas";
 
 export type ProjectCardProps = {
   title: string;
@@ -120,6 +121,13 @@ export function getShowCasedProjects(): ProjectCardProps[] {
 
 export function getInProgressProjectList(): SimpleProject[] {
   return [
+    {
+      title: "Maze Generation and Solving",
+      description:
+        "Migration of the maze generation project listed on the home page",
+      destinationUrl: "/in-progress/maze-generation/",
+      icon: <MazeCanvas />,
+    },
     {
       title: "Dead By Daylight Streak Helper",
       destinationUrl: "https://asa-dillahunty.github.io/dbd-streak-helper/",

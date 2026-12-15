@@ -20,6 +20,7 @@ import SideBetHosting from "./pages/inProgress/SideBet/SideBetHosting";
 import DrivelGenerator from "./pages/inProgress/DrivelGenerator/DrivelGenerator";
 import InProgress from "./pages/inProgress/InProgress";
 import Jeopardy from "./pages/inProgress/jeopardy/Jeopardy";
+import MazeGeneration from "./pages/projects/MazeGeneration/MazeGeneration";
 
 function App() {
   const { pathname, hash } = useLocation();
@@ -69,4 +70,5 @@ const routeList = [
   { path: "/in-progress/sidebet", elem: <SideBet /> },
   { path: "/in-progress/sidebet/:lobbyId", elem: <SideBetHosting /> },
   { path: "/in-progress/sidebet/:lobbyId/play", elem: <SideBetPlay /> },
+  { path: "/in-progress/maze-generation/", elem: <MazeGeneration /> },
 ];
