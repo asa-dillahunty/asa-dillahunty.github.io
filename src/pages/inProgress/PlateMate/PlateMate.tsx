@@ -1,9 +1,56 @@
-import { useQuery } from "@tanstack/react-query";
+import { useRef } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import GoogleSignInButton from "../../../components/GoogleSignInButton";
 import { useSiteAuth } from "../../../utils/firebase";
 import PageContainer from "../../PageContainer";
-import { getAllPlates, getPlatePhotoUrl, type Plate } from "./firebaseFuncs";
+import {
+  getAllPlates,
+  getPlatePhotoUrl,
+  uploadPlate,
+  type Plate,
+} from "./firebaseFuncs";
 import styles from "./stylesheets/PlateMate.module.scss";
+
+const platesKey = ["plateMate", "plates"] as const;
+
+function UploadPhoto() {
+  const picker = useRef<HTMLInputElement>(null);
+  const client = useQueryClient();
+  const upload = useMutation({
+    mutationFn: (file: File) => uploadPlate(file),
+    onSuccess: () => client.invalidateQueries({ queryKey: platesKey }),
+  });
+
+  return (
+    <>
+      <input
+        hidden
+        ref={picker}
+        type="file"
+        accept="image/*,.heic,.heif"
+        onChange={(event) => {
+          const file = event.currentTarget.files?.[0];
+          event.currentTarget.value = "";
+          if (file) upload.mutate(file);
+        }}
+      />
+      <button
+        type="button"
+        disabled={upload.isPending}
+        onClick={() => picker.current?.click()}
+      >
+        {upload.isPending ? "Uploading..." : "Upload photo"}
+      </button>
+      {upload.isError && (
+        <p role="alert">
+          Upload failed. Check that you selected an image and have contributor
+          access.
+        </p>
+      )}
+      {upload.isSuccess && <p role="status">Photo uploaded.</p>}
+    </>
+  );
+}
 
 function PlateImage({ plate }: { plate: Plate }) {
   const { data: url } = useQuery({
@@ -26,7 +73,7 @@ function PlateImage({ plate }: { plate: Plate }) {
 
 function PlateList() {
   const { data: plates, isError } = useQuery({
-    queryKey: ["plateMate", "plates"],
+    queryKey: platesKey,
     queryFn: getAllPlates,
   });
 
@@ -47,7 +94,7 @@ export default function PlateMate() {
     <PageContainer header="Plate Mate">
       <main>
         {loading ? (
-          <p role="status">Checking your sign-in status…</p>
+          <p role="status">Checking your sign-in status...</p>
         ) : (
           <>
             {user ? (
@@ -58,9 +105,10 @@ export default function PlateMate() {
               <GoogleSignInButton disabled={pending} onClick={signIn} />
             )}
             {pending && (
-              <p role="status">{user ? "Signing out…" : "Signing in…"}</p>
+              <p role="status">{user ? "Signing out..." : "Signing in..."}</p>
             )}
             {error && <p role="alert">{error}</p>}
+            {user && <UploadPhoto key={user.uid} />}
             {user && <PlateList />}
           </>
         )}

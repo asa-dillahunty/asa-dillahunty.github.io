@@ -1,3 +1,4 @@
+import { toJpeg } from "./toJpeg";
 import {
   collection,
   doc,
@@ -42,7 +43,6 @@ const STARTING_ELO = 1200;
 const plates = collection(firebaseDb, "plates");
 
 function photoRef(plateId: string) {
-  if (plateId === "peachy") return ref(firebaseStorage, "peachy.jpeg");
   return ref(firebaseStorage, `plates/${plateId}`);
 }
 
@@ -86,9 +86,7 @@ export async function uploadPlate(
 ): Promise<string> {
   const user = getSiteAuth().currentUser;
   if (!user) throw new Error("Sign in to upload a plate.");
-  if (!photo.size || !photo.type.startsWith("image/")) {
-    throw new Error("Choose a non-empty image file.");
-  }
+  const jpeg = await toJpeg(photo);
 
   const text = plateText?.trim();
 
@@ -105,7 +103,7 @@ export async function uploadPlate(
     elo: STARTING_ELO,
   };
 
-  await uploadBytes(photoStorageRef, photo, { contentType: photo.type });
+  await uploadBytes(photoStorageRef, jpeg, { contentType: "image/jpeg" });
   try {
     await setDoc(plateRef, data);
   } catch (error) {
