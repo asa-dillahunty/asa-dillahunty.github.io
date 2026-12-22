@@ -9,6 +9,7 @@ import {
   User,
 } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
+import { getStorage } from "firebase/storage";
 import { useEffect, useState } from "react";
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
@@ -20,7 +21,7 @@ const firebaseConfig = {
   authDomain: "portfolio-asa.firebaseapp.com",
   databaseURL: "https://portfolio-asa-default-rtdb.firebaseio.com",
   projectId: "portfolio-asa",
-  storageBucket: "portfolio-asa.firebasestorage.app",
+  storageBucket: "portfolio-asa.appspot.com",
   messagingSenderId: "95224014436",
   appId: "1:95224014436:web:d25d1a2de01ee1368ba171",
   measurementId: "G-96CHPQ87S9",
@@ -29,8 +30,11 @@ const firebaseConfig = {
 // Initialize Firebase
 export const firebaseApp = initializeApp(firebaseConfig);
 export const firebaseDb = getFirestore(firebaseApp);
+export const firebaseStorage = getStorage(firebaseApp);
 
-/************ Auth Functionality ************/
+/**********************************
+ * * * * Auth Functionality * * * *
+ **********************************/
 
 export function getSiteAuth() {
   return getAuth(firebaseApp);
@@ -96,3 +100,7 @@ export function useSiteAuth() {
 
   return { user, loading: user === undefined, pending, error, signIn, signOut };
 }
+
+/***********************
+ * * * * STORAGE * * * *
+ ***********************/
