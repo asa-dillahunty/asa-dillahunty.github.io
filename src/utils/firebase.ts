@@ -100,7 +100,3 @@ export function useSiteAuth() {
 
   return { user, loading: user === undefined, pending, error, signIn, signOut };
 }
-
-/***********************
- * * * * STORAGE * * * *
- ***********************/
