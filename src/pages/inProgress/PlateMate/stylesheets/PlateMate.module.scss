@@ -66,9 +66,9 @@ header.header {
 .toggle {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  font-size: 24px;
+  width: max(44px, 2rem);
+  aspect-ratio: 1;
+  font-size: max(24px, 1.125rem);
   cursor: pointer;
 
   &:has(+ .actions:popover-open) {
@@ -81,7 +81,7 @@ header.header {
   inset: calc(1.5rem + max(3rem, 44px)) 1rem auto auto;
   font-size: max(14px, 0.75rem);
   min-width: 15ch;
-  max-width: min(280px, 80vw);
+  max-width: min(17.5em, 80vw);
   max-height: 60dvh;
 
   &:popover-open {

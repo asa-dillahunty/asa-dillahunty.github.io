@@ -1,22 +1,23 @@
 .launcher,
 .confirmation {
+  --launcher-size: max(44px, 2.5rem);
   position: fixed;
-  bottom: calc(20px + env(safe-area-inset-bottom));
-  right: calc(20px + env(safe-area-inset-right));
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  right: calc(1rem + env(safe-area-inset-right));
   box-shadow: 0 3px 14px #0005;
 }
 
 .launcher {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: var(--launcher-size);
+  aspect-ratio: 1;
   padding: 0;
   border: none;
   border-radius: 50%;
   background: var(--maze-solution);
   color: white;
-  font-size: 28px;
+  font-size: max(24px, 1.25rem);
   cursor: pointer;
 
   &:hover {
@@ -25,11 +26,11 @@
 }
 
 .confirmation {
-  margin: 0 64px 6px 0;
-  padding: 8px 12px;
+  margin: 0 calc(var(--launcher-size) + 0.75em) 0.375em 0;
+  padding: 0.5em 0.75em;
   background: var(--bg-main);
-  border-radius: 8px;
-  font-size: 16px;
+  border-radius: 0.5em;
+  font-size: max(16px, 0.75rem);
   pointer-events: none;
   animation: dismiss 300ms 3s forwards;
 }
@@ -41,7 +42,7 @@
 }
 
 .editor {
-  font-size: 16px;
+  font-size: max(16px, 0.75rem);
   color: var(--fg-main);
   background: var(--bg-main);
   width: 100%;
@@ -62,7 +63,7 @@
     min-width: 44px;
     min-height: 44px;
     border: 0;
-    border-radius: 8px;
+    border-radius: 0.5em;
     background: transparent;
     color: inherit;
     font: inherit;
@@ -77,7 +78,7 @@
   input[type="range"] {
     display: block;
     width: 100%;
-    height: 44px;
+    height: max(44px, 2rem);
     margin: 0;
     accent-color: var(--maze-solution);
   }
@@ -91,13 +92,13 @@
 .layout {
   box-sizing: border-box;
   min-height: 100%;
-  padding: max(8px, env(safe-area-inset-top))
-    max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom))
-    max(16px, env(safe-area-inset-left));
+  padding: max(0.5em, env(safe-area-inset-top))
+    max(1em, env(safe-area-inset-right)) max(1em, env(safe-area-inset-bottom))
+    max(1em, env(safe-area-inset-left));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr auto auto;
-  gap: 12px;
+  gap: 0.75em;
 }
 
 .heading,
@@ -106,7 +107,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  column-gap: 8px;
+  column-gap: 0.5em;
 }
 
 .heading h2 {
@@ -115,11 +116,11 @@
 }
 
 .preview {
-  --preview-radius: 8px;
+  --preview-radius: 0.5em;
   place-self: center;
   display: grid;
   place-items: center;
-  width: min(100%, 440px);
+  width: min(100%, 27.5em);
   aspect-ratio: 1;
   position: relative;
   overflow: hidden;
@@ -156,33 +157,33 @@
   > .error {
     max-height: 100%;
     overflow: auto;
-    padding-inline: 12px;
+    padding-inline: 0.75em;
   }
 
   button {
     background: #464081;
-    padding: 8px 12px;
-    margin-bottom: 12px;
+    padding: 0.5em 0.75em;
+    margin-bottom: 0.75em;
   }
 }
 
 .controls {
   display: grid;
-  gap: 16px;
+  gap: 1em;
   align-content: center;
 }
 
 .review {
-  width: min(100%, 360px, 42dvh);
+  width: min(100%, 22.5em, 42dvh);
 }
 
 .fields {
   display: grid;
-  gap: 12px;
+  gap: 0.75em;
 
   label {
     display: grid;
-    gap: 4px;
+    gap: 0.25em;
     min-width: 0;
   }
 
@@ -192,9 +193,9 @@
     width: 100%;
     min-width: 0;
     min-height: 44px;
-    padding: 9px 12px;
+    padding: 0.5625em 0.75em;
     border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
-    border-radius: 8px;
+    border-radius: 0.5em;
     background: var(--bg-third);
     color: inherit;
     font: inherit;
@@ -208,7 +209,7 @@
 .actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 0.75em;
 
   button:first-child {
     background: var(--bg-third);
@@ -216,29 +217,29 @@
 }
 
 .framing p {
-  margin: 0 0 6px;
+  margin: 0 0 0.375em;
   text-align: center;
-  font-size: 13px;
+  font-size: 0.8125em;
 }
 
 .tools {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
+  gap: 0.375em;
 
   button {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
-    padding: 4px 2px;
-    font-size: 13px;
+    gap: 0.25em;
+    padding: 0.3em 0.15em;
+    font-size: 0.8125em;
     background: var(--bg-third);
   }
 
   svg {
-    font-size: 20px;
+    font-size: 1.5em;
   }
 }
 
@@ -252,13 +253,13 @@
 
 .uploadError {
   margin: 0;
-  font-size: 14px;
+  font-size: 0.875em;
 }
 
 .spinner {
   display: block;
-  width: 18px;
-  height: 18px;
+  width: 1.125em;
+  height: 1.125em;
   margin: auto;
   border: 3px solid currentColor;
   border-right-color: transparent;
@@ -282,18 +283,18 @@
   font-weight: bold;
 }
 
-@media (min-width: 600px) and (min-height: 600px) {
+@media (min-width: 37.5em) and (min-height: 37.5em) {
   .editor {
-    width: 472px;
+    width: min(29.5em, 94vw);
     height: auto;
     max-height: 94dvh;
-    border-radius: 16px;
+    border-radius: 1em;
   }
 }
 
-@media (min-width: 560px) and (max-height: 599px) {
+@media (min-width: 35em) and (max-height: 37.4375em) {
   .layout {
-    grid-template-columns: minmax(0, 1fr) minmax(306px, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(19em, 1fr);
     grid-template-rows: auto auto 1fr;
   }
 
@@ -307,7 +308,7 @@
   }
 }
 
-@media (max-width: 240px) {
+@media (max-width: 15em) {
   .tools {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
