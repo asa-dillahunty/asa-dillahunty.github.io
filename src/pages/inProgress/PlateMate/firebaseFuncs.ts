@@ -1,4 +1,3 @@
-import { toJpeg } from "./toJpeg";
 import {
   collection,
   doc,
@@ -80,13 +79,15 @@ export function getPlatePhotoUrl(plateId: string): Promise<string> {
 }
 
 export async function uploadPlate(
-  photo: File,
+  jpeg: Blob,
   plateText?: string,
   note?: string,
 ): Promise<string> {
   const user = getSiteAuth().currentUser;
   if (!user) throw new Error("Sign in to upload a plate.");
-  const jpeg = await toJpeg(photo);
+  if (jpeg.type !== "image/jpeg" || !jpeg.size) {
+    throw new Error("Expected a nonempty JPEG preview.");
+  }
 
   const text = plateText?.trim();
 
@@ -107,7 +108,7 @@ export async function uploadPlate(
   try {
     await setDoc(plateRef, data);
   } catch (error) {
-    console.error("Failed to uploaded metadata. Deleting photo...");
+    console.error("Failed to upload metadata. Deleting photo...");
     // Firestore and Storage cannot share a transaction.
     await deleteObject(photoStorageRef).catch((cleanupError) => {
       console.error(
