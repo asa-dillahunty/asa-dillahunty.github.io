@@ -12,6 +12,7 @@
   "dependencies": {
     "@datastructures-js/priority-queue": "^6.4.0",
     "@tanstack/react-query": "^5.108.9",
+    "@tesseract.js-data/eng": "^1.0.0",
     "firebase": "^13.5.1",
     "heic-to": "^1.6.7",
     "prettier": "^3.9.6",
@@ -21,7 +22,9 @@
     "react-icons": "^5.7.0",
     "react-router-dom": "^7.18.3",
     "react-toastify": "^11.1.0",
-    "sass": "^1.103.1"
+    "sass": "^1.103.1",
+    "tesseract.js": "^7.0.0",
+    "tesseract.js-core": "^7.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -34,6 +37,7 @@
     "globals": "^17.11.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.68.0",
-    "vite": "^8.2.2"
+    "vite": "^8.2.2",
+    "vite-plugin-static-copy": "^4.1.1"
   }
 }

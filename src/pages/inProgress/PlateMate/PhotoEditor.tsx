@@ -5,6 +5,7 @@ import { FirebaseError } from "firebase/app";
 import { uploadPlate } from "./firebaseFuncs";
 import type { Area } from "react-easy-crop";
 import { usePhotoPreview } from "./usePhotoPreview";
+import { usePlateOcr } from "./usePlateOcr";
 import PhotoCropper from "./PhotoCropper";
 import { initialFrame, sourceCrop } from "./cropGeometry";
 import { drawPhotoPreview, type PhotoSource } from "./photoSource";
@@ -131,6 +132,11 @@ export default function PhotoEditor({
   const preview = usePhotoPreview(file, crop, frame.rotation, quality);
   const bytes = preview.displayed?.blob.size;
   const jpeg = preview.busy ? null : preview.displayed?.blob;
+  const {
+    reading,
+    suggestion,
+    failed: ocrFailed,
+  } = usePlateOcr(step === "details" && !plateText ? preview.cropCanvas : null);
 
   function submit() {
     if (!jpeg || submitting.current || upload.isPending) return;
@@ -211,18 +217,38 @@ export default function PhotoEditor({
                 />
               </div>
               <div className={styles.fields}>
-                <label>
-                  Plate text (optional)
-                  <input
-                    type="text"
-                    autoComplete="off"
-                    spellCheck={false}
-                    value={plateText}
-                    onChange={(event) =>
-                      setPlateText(event.currentTarget.value)
-                    }
-                  />
-                </label>
+                <div>
+                  <label>
+                    Plate text (optional)
+                    <input
+                      type="text"
+                      autoComplete="off"
+                      spellCheck={false}
+                      value={plateText}
+                      onChange={(event) =>
+                        setPlateText(event.currentTarget.value)
+                      }
+                    />
+                  </label>
+                  {!plateText && (
+                    <div className={styles.suggestion} role="status">
+                      {reading ? (
+                        "Reading plate..."
+                      ) : suggestion ? (
+                        <button
+                          type="button"
+                          onClick={() => setPlateText(suggestion)}
+                        >
+                          Use <strong>{suggestion}</strong>
+                        </button>
+                      ) : ocrFailed ? (
+                        "Plate reader unavailable."
+                      ) : (
+                        "No clear reading. Try zooming in on the plate."
+                      )}
+                    </div>
+                  )}
+                </div>
                 <label>
                   Note (optional)
                   <textarea

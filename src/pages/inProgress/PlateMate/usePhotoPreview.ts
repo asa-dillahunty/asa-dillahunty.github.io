@@ -130,6 +130,7 @@ export function usePhotoPreview(
   const displayed = preview?.crop === crop && !failed ? preview : null;
   return {
     displayed,
+    cropCanvas: displayed && square?.crop === crop ? square.canvas : null,
     busy: !!crop && !failed && displayed?.quality !== quality,
     failed,
     retry() {
