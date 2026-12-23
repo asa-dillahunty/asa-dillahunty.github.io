@@ -9,7 +9,7 @@ import {
   updateDoc,
 } from "firebase/firestore";
 import { PolymarketEvent } from "./polymarketFuncs";
-import { firebaseDb } from "../../../utils/firestore";
+import { firebaseDb } from "../../../utils/firebase";
 import { SelectionMap } from "./SideBetPlay";
 
 const marketGamesCollection = collection(firebaseDb, "marketGames");

@@ -1,6 +1,6 @@
 {
   "rules": {
-    ".read": "now < 1664773200000",  // 2022-10-3
-    ".write": "now < 1664773200000",  // 2022-10-3
+    ".read": "auth != null",
+    ".write": "auth != null && (auth.uid === 'EKPWxe0v6BQ7BJNKjEAnbCidwMm2')"
   }
 }
