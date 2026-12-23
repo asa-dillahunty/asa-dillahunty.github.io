@@ -1,20 +1,49 @@
 .launcher,
+.confirmation {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  right: calc(20px + env(safe-area-inset-right));
+  box-shadow: 0 3px 14px #0005;
+}
+
+.launcher {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--maze-solution);
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+}
+
+.confirmation {
+  margin: 0 64px 6px 0;
+  padding: 8px 12px;
+  background: var(--bg-main);
+  border-radius: 8px;
+  font-size: 16px;
+  pointer-events: none;
+  animation: dismiss 300ms 3s forwards;
+}
+
+@keyframes dismiss {
+  to {
+    opacity: 0;
+  }
+}
+
 .editor {
   font-size: 16px;
   color: var(--fg-main);
   background: var(--bg-main);
-}
-
-.launcher {
-  margin: 20px 0;
-  padding: 0 16px;
-  min-height: 44px;
-  border: 1px solid currentColor;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.editor {
   width: 100%;
   max-width: none;
   height: 100vh;

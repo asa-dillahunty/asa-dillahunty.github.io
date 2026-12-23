@@ -1,10 +1,126 @@
-.plates {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.main,
+.grid {
+  position: fixed;
+  inset: 0;
+}
 
+.grid {
+  overflow: auto;
+  overscroll-behavior: none;
+  overflow-anchor: none;
+  scrollbar-width: none;
+  user-select: none;
+  cursor: grab;
+  &:active {
+    cursor: grabbing;
+  }
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.cell {
+  position: absolute;
+  background: var(--bg-main);
   img {
-    max-width: 100%;
-    height: auto;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+}
+
+header.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background: linear-gradient(#0009, #000a, transparent);
+  color: white;
+  pointer-events: none;
+  button,
+  dialog,
+  .actions {
+    pointer-events: auto;
+  }
+  h1 {
+    margin: 0 0 0 clamp(0px, 5vw, 4rem);
+    opacity: 1;
+    text-shadow: 0 1px 6px #000;
+  }
+}
+
+.toggle,
+.actions {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: rgba(60, 60, 60, 0.9);
+  color: white;
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+  cursor: pointer;
+
+  &:has(+ .actions:popover-open) {
+    box-shadow: inset 0 -0.25rem var(--maze-solution);
+  }
+}
+
+.actions {
+  position: fixed;
+  inset: calc(1.5rem + max(3rem, 44px)) 1rem auto auto;
+  font-size: max(14px, 0.75rem);
+  min-width: 15ch;
+  max-width: min(280px, 80vw);
+  max-height: 60dvh;
+
+  &:popover-open {
+    display: grid;
+  }
+
+  > a,
+  > button {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+
+  > p {
+    margin: 0;
+    padding: 0.5rem 1rem;
+  }
+}
+
+.toggle,
+.actions > a,
+.actions > button {
+  &:hover,
+  &:focus-visible {
+    background: white;
+    color: black;
   }
 }

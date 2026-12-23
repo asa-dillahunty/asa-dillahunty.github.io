@@ -1,3 +1,4 @@
+import { FiPlus } from "react-icons/fi";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { FirebaseError } from "firebase/app";
@@ -143,12 +144,18 @@ export default function PhotoEditor({
         ref={launcher}
         type="button"
         className={styles.launcher}
+        aria-label="Upload photo"
+        title="Upload photo"
         aria-haspopup="dialog"
         onClick={() => picker.current?.click()}
       >
-        Upload photo
+        <FiPlus aria-hidden="true" />
       </button>
-      {uploaded && <p role="status">Photo uploaded.</p>}
+      {uploaded && (
+        <p className={styles.confirmation} role="status">
+          Photo uploaded.
+        </p>
+      )}
       <dialog
         ref={dialog}
         className={styles.editor}
