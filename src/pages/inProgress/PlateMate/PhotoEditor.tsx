@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { FirebaseError } from "firebase/app";
 import { uploadPlate } from "./firebaseFuncs";
@@ -10,6 +10,12 @@ import { drawPhotoPreview, type PhotoSource } from "./photoSource";
 import styles from "./stylesheets/PhotoEditor.module.scss";
 
 const initialQuality = 50;
+
+interface UploadInput {
+  jpeg: Blob;
+  plateText: string;
+  note: string;
+}
 
 function uploadError(error: Error) {
   if (
@@ -28,6 +34,10 @@ export default function PhotoEditor({
 }) {
   const launcher = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const [step, setStep] = useState<"edit" | "details">("edit");
+  const [plateText, setPlateText] = useState("");
+  const [note, setNote] = useState("");
   const [quality, setQuality] = useState(initialQuality);
 
   const picker = useRef<HTMLInputElement>(null);
@@ -44,9 +54,9 @@ export default function PhotoEditor({
   const upload = useMutation({
     gcTime: 0,
     networkMode: "always",
-    mutationFn: (jpeg: Blob) => {
+    mutationFn: ({ jpeg, plateText, note }: UploadInput) => {
       if (!navigator.onLine) throw new Error("Offline");
-      return uploadPlate(jpeg);
+      return uploadPlate(jpeg, plateText, note);
     },
     onSuccess: () => {
       dialog.current?.close();
@@ -89,7 +99,20 @@ export default function PhotoEditor({
     };
   }, [file]);
 
+  useLayoutEffect(() => {
+    if (!file) return;
+    dialog.current?.scrollTo(0, 0);
+    heading.current?.focus();
+  }, [file, step]);
+
+  function resetDraft() {
+    setStep("edit");
+    setPlateText("");
+    setNote("");
+  }
+
   function openEditor(photo: File) {
+    resetDraft();
     setUploaded(false);
     setFrame(initialFrame);
     setArea(null);
@@ -111,7 +134,7 @@ export default function PhotoEditor({
   function submit() {
     if (!jpeg || submitting.current || upload.isPending) return;
     submitting.current = true;
-    upload.mutate(jpeg);
+    upload.mutate({ jpeg, plateText, note });
   }
 
   return (
@@ -134,6 +157,7 @@ export default function PhotoEditor({
           if (submitting.current) event.preventDefault();
         }}
         onClose={() => {
+          resetDraft();
           upload.reset();
           preview.clear();
           setFile(null);
@@ -157,7 +181,9 @@ export default function PhotoEditor({
         </span>
         <div className={styles.layout} inert={upload.isPending}>
           <div className={styles.heading}>
-            <h2 id="photo-editor-title">Edit photo</h2>
+            <h2 ref={heading} id="photo-editor-title" tabIndex={-1}>
+              Fingerprint Vehicle
+            </h2>
             <button
               type="button"
               onClick={() => {
@@ -168,93 +194,153 @@ export default function PhotoEditor({
             </button>
           </div>
 
-          {source ? (
-            <PhotoCropper
-              image={source.url}
-              previewUrl={preview.displayed?.url}
-              busy={preview.busy}
-              frame={frame}
-              setFrame={setFrame}
-              onAreaChange={setArea}
-            />
-          ) : (
-            <div className={styles.preview}>
-              {failed ? (
-                <div className={styles.error}>
-                  <p role="alert">
-                    Could not open this photo. It may be damaged or unsupported.
+          {step === "details" ? (
+            <>
+              <div className={`${styles.preview} ${styles.review}`}>
+                <img
+                  className={styles.jpeg}
+                  src={preview.displayed?.url}
+                  alt="Cropped license plate"
+                />
+              </div>
+              <div className={styles.fields}>
+                <label>
+                  Plate text (optional)
+                  <input
+                    type="text"
+                    autoComplete="off"
+                    spellCheck={false}
+                    value={plateText}
+                    onChange={(event) =>
+                      setPlateText(event.currentTarget.value)
+                    }
+                  />
+                </label>
+                <label>
+                  Note (optional)
+                  <textarea
+                    rows={3}
+                    value={note}
+                    onChange={(event) => setNote(event.currentTarget.value)}
+                  />
+                </label>
+              </div>
+              <div className={styles.controls}>
+                {upload.isError && (
+                  <p className={styles.uploadError} role="alert">
+                    {uploadError(upload.error)}
                   </p>
-                  <button type="button" onClick={() => picker.current?.click()}>
-                    Choose another photo
+                )}
+                <div className={styles.actions}>
+                  <button
+                    type="button"
+                    disabled={upload.isPending}
+                    onClick={() => setStep("edit")}
+                  >
+                    Back
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.primary}
+                    disabled={!jpeg || upload.isPending}
+                    onClick={submit}
+                  >
+                    {upload.isPending ? (
+                      <span className={styles.spinner} aria-hidden="true" />
+                    ) : upload.isError ? (
+                      "Retry upload"
+                    ) : (
+                      "Upload"
+                    )}
                   </button>
                 </div>
+              </div>
+            </>
+          ) : (
+            <>
+              {source ? (
+                <PhotoCropper
+                  image={source.url}
+                  initialArea={area}
+                  previewUrl={preview.displayed?.url}
+                  busy={preview.busy}
+                  frame={frame}
+                  setFrame={setFrame}
+                  onAreaChange={setArea}
+                />
               ) : (
-                <p role="status">Preparing photo...</p>
+                <div className={styles.preview}>
+                  {failed ? (
+                    <div className={styles.error}>
+                      <p role="alert">
+                        Could not open this photo. It may be damaged or
+                        unsupported.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => picker.current?.click()}
+                      >
+                        Choose another photo
+                      </button>
+                    </div>
+                  ) : (
+                    <p role="status">Preparing photo...</p>
+                  )}
+                </div>
               )}
-            </div>
-          )}
-          <div className={styles.controls}>
-            <div>
-              <div className={styles.row}>
-                <label htmlFor="photo-quality">Image quality</label>
-                <strong>{quality}%</strong>
-              </div>
-              <input
-                id="photo-quality"
-                type="range"
-                disabled={!crop}
-                min={1}
-                max={100}
-                step={1}
-                value={quality}
-                aria-valuetext={quality + "%"}
-                onChange={(event) =>
-                  setQuality(event.currentTarget.valueAsNumber)
-                }
-              />
-              <div className={styles.row}>
-                <span>Upload size</span>
-                <span
-                  aria-busy={preview.busy}
-                  title={bytes ? bytes + " bytes" : undefined}
-                >
-                  {bytes
-                    ? (bytes / 1000).toFixed(1) + " kB"
-                    : preview.busy
-                      ? "Updating..."
-                      : "--"}
-                </span>
-              </div>
-            </div>
+              <div className={styles.controls}>
+                <div>
+                  <div className={styles.row}>
+                    <label htmlFor="photo-quality">Image quality</label>
+                    <strong>{quality}%</strong>
+                  </div>
+                  <input
+                    id="photo-quality"
+                    type="range"
+                    disabled={!crop}
+                    min={1}
+                    max={100}
+                    step={1}
+                    value={quality}
+                    aria-valuetext={quality + "%"}
+                    onChange={(event) =>
+                      setQuality(event.currentTarget.valueAsNumber)
+                    }
+                  />
+                  <div className={styles.row}>
+                    <span>Upload size</span>
+                    <span
+                      aria-busy={preview.busy}
+                      title={bytes ? bytes + " bytes" : undefined}
+                    >
+                      {bytes
+                        ? (bytes / 1000).toFixed(1) + " kB"
+                        : preview.busy
+                          ? "Updating..."
+                          : "--"}
+                    </span>
+                  </div>
+                </div>
 
-            {preview.failed && (
-              <div className={styles.row}>
-                <span role="alert">Could not prepare JPEG.</span>
-                <button type="button" onClick={preview.retry}>
-                  Retry
+                {preview.failed && (
+                  <div className={styles.row}>
+                    <span role="alert">Could not prepare JPEG.</span>
+                    <button type="button" onClick={preview.retry}>
+                      Retry
+                    </button>
+                  </div>
+                )}
+                <button
+                  type="button"
+                  className={styles.primary}
+                  disabled={!jpeg}
+                  onClick={() => setStep("details")}
+                >
+                  Next
                 </button>
               </div>
-            )}
-            {upload.isError && (
-              <p className={styles.uploadError} role="alert">
-                {uploadError(upload.error)}
-              </p>
-            )}
-            <button
-              type="button"
-              className={styles.upload}
-              disabled={!jpeg || upload.isPending}
-              onClick={submit}
-            >
-              {upload.isPending ? (
-                <span className={styles.spinner} aria-hidden="true" />
-              ) : upload.isError ? (
-                "Retry upload"
-              ) : (
-                "Upload"
-              )}
-            </button>
-          </div>
+            </>
+          )}
         </div>
       </dialog>
     </>

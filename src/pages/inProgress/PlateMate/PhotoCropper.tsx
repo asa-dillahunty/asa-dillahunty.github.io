@@ -9,6 +9,7 @@ const step = 8;
 
 interface Props {
   image: string;
+  initialArea: Area | null;
   previewUrl?: string;
   busy: boolean;
   frame: Frame;
@@ -18,6 +19,7 @@ interface Props {
 
 export default function PhotoCropper({
   image,
+  initialArea,
   previewUrl,
   busy,
   frame,
@@ -41,6 +43,7 @@ export default function PhotoCropper({
       <div className={styles.preview} aria-busy={busy}>
         <Cropper
           image={image}
+          initialCroppedAreaPercentages={initialArea ?? undefined}
           {...frame}
           aspect={1}
           objectFit="cover"
