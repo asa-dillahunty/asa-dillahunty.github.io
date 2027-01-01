@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#353063" />
+    <meta name="apple-mobile-web-app-title" content="PL8 M8" />
+    <title>Plate Mate</title>
+    <link rel="manifest" href="/plate-mate/manifest.webmanifest" />
+    <link rel="icon" href="/plate-mate/icon-192.png" />
+    <link rel="apple-touch-icon" href="/plate-mate/icon-180.png" />
+    <style>
+      #splash {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        background: #353063;
+        color: white;
+        font:
+          800 clamp(36px, 11vw, 64px) / 1.1 system-ui,
+          sans-serif;
+        letter-spacing: -0.04em;
+      }
+
+      #root:not(:empty) + #splash {
+        display: none;
+      }
+
+      #splash img {
+        width: min(36vmin, 160px);
+        border-radius: 22%;
+        box-shadow: 0 8px 24px #17132d66;
+      }
+
+      #splash::after {
+        content: "";
+        width: 18px;
+        height: 18px;
+        border: 3px solid #ffffff40;
+        border-top-color: white;
+        border-radius: 50%;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        #splash::after {
+          animation: spin 0.85s linear infinite;
+        }
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="splash" role="status" aria-label="Loading Plate Mate">
+      <img src="/plate-mate/icon-192.png" alt="" fetchpriority="high" />
+      Plate Mate
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

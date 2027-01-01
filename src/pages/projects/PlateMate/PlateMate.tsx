@@ -31,6 +31,9 @@ export default function PlateMate() {
   const client = useQueryClient();
   const { user, loading, pending, error, signIn, signOut } = useSiteAuth();
 
+  // Keep the launch screen visible until the initial auth check finishes.
+  if (loading) return null;
+
   return (
     <PageContainer
       header="Plate Mate"
@@ -53,8 +56,12 @@ export default function PlateMate() {
             popover="auto"
             className={styles.actions}
           >
-            <Link to="/">Home</Link>
-            <Link to={`/#${PROJECT_HEADER_ID}`}>Projects</Link>
+            <Link reloadDocument to="/">
+              Home
+            </Link>
+            <Link reloadDocument to={`/#${PROJECT_HEADER_ID}`}>
+              Projects
+            </Link>
             <button
               type="button"
               aria-haspopup="dialog"
@@ -82,9 +89,7 @@ export default function PlateMate() {
       }
     >
       <main className={styles.main}>
-        {loading ? (
-          <p role="status">Checking your sign-in status...</p>
-        ) : user ? (
+        {user ? (
           <>
             <PlateList />
             <PhotoEditor

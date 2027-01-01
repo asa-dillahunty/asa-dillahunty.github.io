@@ -162,7 +162,7 @@ export function getInProgressProjectList(): SimpleProject[] {
     },
     {
       title: "Plate Mate",
-      destinationUrl: "/in-progress/plate-mate/",
+      destinationUrl: "/plate-mate/",
       imgUrl: PlateImage,
       description: "Personal Flock system",
     },

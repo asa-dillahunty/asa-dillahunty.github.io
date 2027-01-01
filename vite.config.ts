@@ -22,6 +22,11 @@ export default defineConfig({
       ],
     }),
   ],
+  build: {
+    rolldownOptions: {
+      input: ["index.html", "plate-mate/index.html"],
+    },
+  },
   server: {
     port: 3000, // Change the port here
   },
